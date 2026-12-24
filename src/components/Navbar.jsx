@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/Navbar.css";
 
-export default function Navbar() {
+export default function Navbar({ onBookingClick }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -40,19 +40,22 @@ export default function Navbar() {
         id="navbar-links"
       >
         <Link to="/" onClick={closeMenu}>Acasă</Link>
-        <a href="/#servicii" onClick={closeMenu}>Servicii</a>
+        <Link to="/#servicii" onClick={closeMenu}>Servicii</Link>
         <Link to="/galerie" onClick={closeMenu}>Galerie</Link>
-        <a href="/#despre" onClick={closeMenu}>Despre noi</a>
-        <a href="/#contact" onClick={closeMenu}>Contact</a>
+        <Link to="/preturi" onClick={closeMenu}>Prețuri</Link>
+        <Link to="/#despre" onClick={closeMenu}>Contact</Link>
       </nav>
 
-      <a
+      <button
         className="navbar__booking"
-        href="/#contact"
-        onClick={closeMenu}
+        type="button"
+        onClick={() => {
+          closeMenu();
+          onBookingClick();
+        }}
       >
         Programează-te
-      </a>
+      </button>
     </header>
   );
 }

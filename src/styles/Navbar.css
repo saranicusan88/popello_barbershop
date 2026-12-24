@@ -13,9 +13,9 @@
   justify-content: space-between;
   gap: 24px;
 
-  color: #d7bd82;
+  color: var(--gold);
   background: rgba(48, 49, 51, 0.94);
-  border: 1px solid rgba(215, 189, 130, 0.25);
+  border: 1px solid rgba(176, 141, 75, 0.25);
   border-radius: 999px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
   backdrop-filter: blur(14px);
@@ -24,14 +24,14 @@
 
 .navbar--scrolled {
   background: rgba(35, 36, 38, 0.28);
-  border-color: rgba(215, 189, 130, 0.12);
+  border-color: rgba(176, 141, 75, 0.12);
   backdrop-filter: blur(5px);
 }
 
 .navbar__brand,
 .navbar__links a,
 .navbar__booking {
-  color: #d7bd82;
+  color: var(--gold);
   text-decoration: none;
 }
 
@@ -52,14 +52,17 @@
 
 .navbar__booking {
   padding: 11px 18px;
-  border: 1px solid #d7bd82;
+  border: 1px solid var(--gold);
   border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
   transition: background 180ms ease, color 180ms ease;
 }
 
 .navbar__booking:hover {
   color: #171717;
-  background: #d7bd82;
+  background: var(--gold);
 }
 
 .navbar__toggle {
@@ -67,7 +70,7 @@
   padding: 8px;
   background: transparent;
   border: 0;
-  color: #d7bd82;
+  color: var(--gold);
 }
 
 .navbar__toggle span {
@@ -100,7 +103,7 @@
     flex-direction: column;
     padding: 22px;
     background: #292a2c;
-    border: 1px solid rgba(215, 189, 130, 0.25);
+    border: 1px solid rgba(176, 141, 75, 0.25);
     border-radius: 20px;
   }
 

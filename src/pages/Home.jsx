@@ -169,7 +169,7 @@ function WorkCarousel({ title, images, accent }) {
   );
 }
 
-export default function Home() {
+export default function Home({ onBookingClick }) {
   return (
     <main>
       <section
@@ -190,12 +190,19 @@ export default function Home() {
           </div>
 
           <div className="hero__actions">
-            <a className="button button--coral" href="#contact">
+            <button
+              className="button button--coral"
+              type="button"
+              onClick={onBookingClick}
+            >
               Programează-te
-            </a>
-            <a className="button button--outline" href="#galerie-home">
+            </button>
+            <Link
+              className="button button--outline"
+              to="/galerie"
+            >
               Vezi galeria
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -237,9 +244,17 @@ export default function Home() {
           ))}
         </div>
 
-        <Link className="button button--coral" to="/preturi">
-          Vezi prețurile
-        </Link>
+        <div className="services__actions">
+          <Link className="button button--coral" to="/preturi">
+            Vezi prețurile
+          </Link>
+          <Link
+            className="button button--outline"
+            to="/galerie"
+          >
+            Vezi inspirații
+          </Link>
+        </div>
       </section>
 
       <section className="section about" id="despre">
