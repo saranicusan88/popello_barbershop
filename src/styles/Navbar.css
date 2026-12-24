@@ -1,0 +1,115 @@
+.navbar {
+  position: fixed;
+  z-index: 1000;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1200px, calc(100% - 40px));
+  min-height: 66px;
+  padding: 10px 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  color: #d7bd82;
+  background: rgba(48, 49, 51, 0.94);
+  border: 1px solid rgba(215, 189, 130, 0.25);
+  border-radius: 999px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(14px);
+  transition: background 250ms ease, border-color 250ms ease;
+}
+
+.navbar--scrolled {
+  background: rgba(35, 36, 38, 0.28);
+  border-color: rgba(215, 189, 130, 0.12);
+  backdrop-filter: blur(5px);
+}
+
+.navbar__brand,
+.navbar__links a,
+.navbar__booking {
+  color: #d7bd82;
+  text-decoration: none;
+}
+
+.navbar__brand {
+  font: 1.4rem Georgia, serif;
+  letter-spacing: 0.16em;
+}
+
+.navbar__links {
+  display: flex;
+  gap: clamp(16px, 2.5vw, 36px);
+}
+
+.navbar__links a:hover,
+.navbar__links a:focus-visible {
+  color: #fff8e9;
+}
+
+.navbar__booking {
+  padding: 11px 18px;
+  border: 1px solid #d7bd82;
+  border-radius: 999px;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.navbar__booking:hover {
+  color: #171717;
+  background: #d7bd82;
+}
+
+.navbar__toggle {
+  display: none;
+  padding: 8px;
+  background: transparent;
+  border: 0;
+  color: #d7bd82;
+}
+
+.navbar__toggle span {
+  display: block;
+  width: 22px;
+  height: 1px;
+  margin: 6px 0;
+  background: currentColor;
+}
+
+@media (max-width: 760px) {
+  .navbar {
+    top: 12px;
+    width: calc(100% - 24px);
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .navbar__toggle {
+    display: block;
+    margin-left: auto;
+  }
+
+  .navbar__links {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    padding: 22px;
+    background: #292a2c;
+    border: 1px solid rgba(215, 189, 130, 0.25);
+    border-radius: 20px;
+  }
+
+  .navbar__links--open {
+    display: flex;
+  }
+
+  .navbar__booking {
+    padding: 9px 10px;
+    font-size: 0.8rem;
+  }
+}
