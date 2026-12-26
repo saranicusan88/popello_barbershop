@@ -116,3 +116,14 @@
     font-size: 0.8rem;
   }
 }
+
+@media (max-width: 480px) {
+  .navbar__brand {
+    font-size: 1rem;
+  }
+
+  .navbar__booking {
+    max-width: 118px;
+    line-height: 1.1;
+  }
+}

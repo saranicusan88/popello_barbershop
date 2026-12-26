@@ -29,7 +29,7 @@ function Footer() {
       </div>
 
       <p className="footer__contact">
-        Telefon: completează numărul · Program: completează programul
+        Telefon: 0720566337 · Program: luni-sambata 8:00-19:00
       </p>
     </footer>
   );

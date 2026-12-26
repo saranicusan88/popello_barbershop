@@ -51,6 +51,11 @@ a {
     #171819;
 }
 
+.work-card,
+.gallery-tile {
+  flex-basis: clamp(180px, 26vw, 260px);
+}
+
 .hero__content {
   max-width: 680px;
 }
@@ -137,6 +142,49 @@ button {
   font: clamp(2.2rem, 5vw, 4rem) Georgia, serif;
 }
 
+.gallery-preview,
+.about {
+  background-color: #fff;
+  color: #171717;
+}
+
+.about h2,
+.gallery-preview .section-heading h2,
+.gallery-preview > .button--outline {
+  color: inherit;
+}
+
+.about .eyebrow,
+.gallery-preview .eyebrow {
+  --green: #52654e;
+}
+
+.gallery-preview__intro {
+  margin: 0 0 12px;
+  color: #414141;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.6;
+}
+
+.gallery-preview__socials {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 clamp(88px, 10vw, 120px) -7px;
+}
+
+.gallery-preview__socials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #171717;
+}
+
+.gallery-preview__socials svg {
+  width: 30px;
+  height: 30px;
+}
+
 .work-row {
   margin: 46px 0;
 }
@@ -147,13 +195,9 @@ button {
   margin-bottom: 16px;
 }
 
-.work-row__heading h3 {
-  color: var(--green);
+.gallery-preview .work-row__heading h3 {
+  color: var(--gold);
   font: 2rem Georgia, serif;
-}
-
-.work-row--coral .work-row__heading h3 {
-  color: var(--coral);
 }
 
 .work-track-shell {
@@ -206,7 +250,6 @@ button {
   flex: 0 0 210px;
   aspect-ratio: 1;
   overflow: hidden;
-  top-margin:20px;
   background: linear-gradient(135deg, var(--green), var(--charcoal));
 }
 
@@ -226,7 +269,6 @@ button {
 .gallery-tile span {
   position: absolute;
   right: 0;
-  margin-top:40px;
   bottom: 0;
   left: 0;
   padding: 14px;
@@ -307,20 +349,62 @@ button {
   background: #ff806f;
 }
 
-@media (max-width: 700px) {
-  .service-columns {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-}
+@media (max-width: 760px) {
+  .hero {
+    min-height: 100svh;
+    padding: max(150px, 44svh) 5vw 24px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
 
-@media (prefers-reduced-motion: reduce) {
-  .page-transition {
-    animation: none;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(16, 17, 18, 0) 0%,
+        rgba(16, 17, 18, 0.05) 28%,
+        rgba(16, 17, 18, 0.78) 44%,
+        #101112 88%
+      ),
+      var(--hero-mobile-image);
+
+    background-size: cover;
+    background-position: center top;
   }
 
-  .services__actions .button {
-    transition: none;
+  .hero__content {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .hero .eyebrow {
+    display: none;
+  }
+
+  .hero h1 {
+    max-width: 100%;
+    margin: 10px 0;
+    font-size: min(8.8vw, 2.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  .hero__description {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hero__actions .button {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px;
+    font-size: 0.85rem;
+    text-align: center;
   }
 }
 
@@ -331,13 +415,12 @@ button {
   grid-template-columns: 1.2fr 0.8fr;
   align-items: center;
   gap: 50px;
-  background: #151617;
 }
 
 .about__text > p:not(.eyebrow) {
   max-width: 620px;
   line-height: 1.8;
-  color: #d0cdc5;
+  color: #414141;
 }
 
 .about__contact {
@@ -347,7 +430,7 @@ button {
 }
 
 .about__contact h3 {
-  color: var(--gold);
+  color: #80602d;
   font-family: Georgia, serif;
 }
 
@@ -391,6 +474,27 @@ button {
   height: clamp(480px, 70vh, 760px);
   border: 1px solid rgba(176, 141, 75, 0.35);
   border-radius: 20px;
+}
+
+@media (max-width: 1024px) {
+  .section {
+    padding: 80px 6vw;
+  }
+
+  @media (min-width: 761px) {
+    .hero {
+      padding-inline: 6vw;
+    }
+  }
+
+  .work-card,
+  .gallery-tile {
+    flex-basis: clamp(200px, 32vw, 240px);
+  }
+
+  .about {
+    gap: 30px;
+  }
 }
 
 .inner-page {
@@ -608,17 +712,29 @@ button {
 }
 
 @media (max-width: 760px) {
-  .hero {
-    min-height: 90vh;
-    padding: 140px 7vw 70px;
-    background-position: 64% center;
-    background-image:
-      linear-gradient(90deg, rgba(12, 12, 12, 0.84), rgba(12, 12, 12, 0.28)),
-      url("/hero-frizerie.png");
+  .inner-page__heading h1 {
+    font-size: clamp(2.7rem, 13vw, 4.5rem);
+  }
+
+  .hero__details {
+    display: grid;
+    margin: 14px 0;
+    gap: 5px;
+    font-size: 0.82rem;
+  }
+
+  .hero__actions,
+  .services__actions {
+    width: 100%;
+  }
+
+  .hero__actions .button,
+  .services__actions .button {
+    justify-content: center;
   }
 
   .section {
-    padding: 72px 7vw;
+    padding: 64px 20px;
   }
 
   .service-columns,
@@ -632,11 +748,33 @@ button {
   }
 
   .work-card {
-    flex-basis: 210px;
+    flex-basis: 180px;
   }
 
   .about__photo {
     min-height: 320px;
+  }
+
+  .work-track-control {
+    width: 40px;
+    height: 40px;
+  }
+
+  .location-map__frame {
+    height: 420px;
+  }
+
+  .gallery-preview > .button,
+  .services__actions {
+    margin-top: 0;
+  }
+
+  .footer {
+    padding: 40px 20px;
+  }
+
+  .footer__links {
+    flex-direction: column;
   }
 
   .booking-dialog__content {
@@ -653,5 +791,41 @@ button {
 
   .booking-form__actions .button {
     width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__actions,
+  .services__actions {
+    flex-direction: column;
+  }
+
+  .hero__actions .button,
+  .services__actions .button {
+    width: 100%;
+  }
+
+  .work-card {
+    flex-basis: calc(100vw - 72px);
+  }
+
+  .work-track-control--left {
+    left: 6px;
+  }
+
+  .work-track-control--right {
+    right: 6px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .location-map__frame {
+    height: 360px;
+  }
+
+  .price-line {
+    flex-direction: column;
   }
 }

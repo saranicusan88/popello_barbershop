@@ -177,6 +177,14 @@
   cursor: pointer;
 }
 
+.looks-section {
+  --gold: #80602d;
+  background: #fff;
+  color: #171717;
+  padding: clamp(16px, 2vw, 32px);
+  min-width: 0;
+}
+
 .looks-section__heading {
   display: flex;
   align-items: end;
@@ -205,8 +213,8 @@
 
 .look-card {
   min-width: 0;
-  background: #1b1c1e;
-  border: 1px solid #38393a;
+  background: #fff;
+  border: 1px solid #dedbd5;
   animation: look-card-enter 320ms ease-out both;
   transition: border-color 180ms ease, transform 180ms ease;
 }
@@ -290,14 +298,14 @@
 
 .look-card__info h3 {
   margin: 0 0 8px;
-  color: #f3efe6;
+  color: #171717;
   font: 1.2rem Georgia, serif;
 }
 
 .look-card__info p {
   min-height: 38px;
   margin: 0 0 14px;
-  color: #c9c7c1;
+  color: #414141;
   font-size: 0.85rem;
   line-height: 1.45;
 }
@@ -312,20 +320,29 @@
 }
 
 .look-card__info button:hover {
-  color: #171717;
+  color: #fff;
   background: var(--gold);
 }
 
 .look-card__details {
   margin-top: 14px;
   padding-top: 12px;
-  color: #c9c7c1;
+  color: #414141;
   border-top: 1px solid rgba(176, 141, 75, 0.35);
   font-size: 0.85rem;
   line-height: 1.45;
 }
 
 @media (max-width: 900px) {
+  .gallery-page {
+    padding-bottom: 0;
+  }
+
+  .looks-section {
+    margin-inline: -5vw;
+    padding: 28px 5vw 56px;
+  }
+
   .inspiration-layout {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -344,7 +361,12 @@
 
 @media (max-width: 560px) {
   .gallery-page {
-    padding: 110px 16px 56px;
+    padding: 110px 16px 0;
+  }
+
+  .looks-section {
+    margin-inline: -16px;
+    padding-inline: 16px;
   }
 
   .gallery-intro {
@@ -363,6 +385,7 @@
   }
 
   .looks-grid {
+    grid-template-columns: 1fr;
     gap: 10px;
   }
 
