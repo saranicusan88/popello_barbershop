@@ -1,12 +1,12 @@
 import { useLayoutEffect } from "react";
 import {
   BrowserRouter,
-  Link,
   Route,
   Routes,
   useLocation,
   useNavigate,
 } from "react-router-dom";
+import SocialLinks from "./components/SocialLinks";
 import Navbar from "./components/Navbar.jsx";
 import Booking from "./pages/Booking.jsx";
 import Home from "./pages/Home.jsx";
@@ -17,21 +17,9 @@ import "./styles/App.css";
 function Footer() {
   return (
     <footer className="footer" id="contact">
-      <Link className="footer__brand" to="/">
-        CAPPELLO
-      </Link>
-
-      <p>Frizerie, styling și culoare pentru doamne și domni.</p>
-
-      <div className="footer__links">
-        <Link to="/#servicii">Servicii</Link>
-        <Link to="/galerie">Galerie</Link>
-        <Link to="/preturi">Prețuri</Link>
-      </div>
-
-      <p className="footer__contact">
-        Telefon: 0720566337 · Program: luni-sambata 8:00-19:00
-      </p>
+      <span>Program: luni–sâmbătă, 8:00–19:00</span>
+      <span>Telefon: <a href="tel:0720566337">0720566337</a></span>
+      <SocialLinks />
     </footer>
   );
 }
@@ -67,10 +55,7 @@ function AppContent() {
 
       <div className="page-transition" key={location.pathname}>
         <Routes>
-          <Route
-            path="/"
-            element={<Home onBookingClick={openBooking} />}
-          />
+          <Route path="/" element={<Home />} />
           <Route path="/programare" element={<Booking />} />
           <Route path="/galerie" element={<Gallery />} />
           <Route path="/preturi" element={<Prices />} />

@@ -61,88 +61,94 @@ export default function Booking() {
     <main className="booking-page">
       <div className="schedule">
         <h1>Alege data și ora</h1>
-        <div className="schedule__service">
-          {barber.photo ? (
-            <img src={barber.photo} alt="" />
-          ) : (
-            <span className="schedule__initial" aria-hidden="true">{barber.name[0]}</span>
-          )}
+        <div className="schedule__options">
+          <div className="schedule__service">
+            {barber.photo ? (
+              <img src={barber.photo} alt="" />
+            ) : (
+              <span className="schedule__initial" aria-hidden="true">{barber.name[0]}</span>
+            )}
+            <label className="schedule__choice">
+              Alege frizerul
+              <select value={barber.name} onChange={(event) => {
+                setBarber(barbers.find(item => item.name === event.target.value));
+                setShowSummary(false);
+              }}>
+                {barbers.map(({ name, demo }) => (
+                  <option key={name} value={name}>{name}{demo && " (exemplu)"}</option>
+                ))}
+              </select>
+            </label>
+          </div>
           <label className="schedule__choice">
-            Alege frizerul
-            <select value={barber.name} onChange={(event) => {
-              setBarber(barbers.find(item => item.name === event.target.value));
+            Alege serviciul
+            <select value={service} onChange={(event) => {
+              setService(event.target.value);
               setShowSummary(false);
             }}>
-              {barbers.map(({ name, demo }) => (
-                <option key={name} value={name}>{name}{demo && " (exemplu)"}</option>
+              {priceGroups.map(({ title, services }) => (
+                <optgroup key={title} label={title}>
+                  {services.map(([name]) => (
+                    <option key={name} value={name}>{name}</option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </label>
         </div>
-        <label className="schedule__choice">
-          Alege serviciul
-          <select value={service} onChange={(event) => {
-            setService(event.target.value);
-            setShowSummary(false);
-          }}>
-            {priceGroups.map(({ title, services }) => (
-              <optgroup key={title} label={title}>
-                {services.map(([name]) => (
-                  <option key={name} value={name}>{name}</option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-        </label>
-        <div className="schedule__date" aria-live="polite">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="16" rx="2" />
-            <path d="M7 2v6m10-6v6M3 10h18" />
-          </svg>
-          {fullDate}
-        </div>
-        <div className="schedule__month">
-          <button aria-label="Luna precedentă" disabled={month <= today || firstAvailable(-1) >= month}
-            onClick={() => changeMonth(-1)}>‹</button>
-          <h2 aria-live="polite">{label(month, { month: "long", year: "numeric" })}</h2>
-          <button aria-label="Luna următoare" onClick={() => changeMonth(1)}>›</button>
-        </div>
-        <div className="schedule__days">
-          {weekdays.map(name => <span key={name}>{name}</span>)}
-          {Array.from({ length: count }, (_, i) => {
-            const day = new Date(year, index, i + 1);
-            return (
-              <button
-                key={dateKey(day)}
-                style={i === 0 ? { gridColumnStart: offset + 1 } : undefined}
-                aria-label={label(day, { dateStyle: "full" })}
-                aria-pressed={dateKey(day) === dateKey(date)}
-                disabled={!available(day, hours.at(-1))}
-                onClick={() => { setDate(day); setTime(null); setShowSummary(false); }}
-              >
-                {i + 1}
-              </button>
-            );
-          })}
-        </div>
-        <h2>Ore disponibile</h2>
-        <div className="schedule__times">
-          {hours.map(hour => (
-            <button key={hour} disabled={!available(date, hour)}
-              aria-pressed={time === hour} onClick={() => { setTime(hour); setShowSummary(false); }}>
-              {hour}
-            </button>
-          ))}
-        </div>
-        <p>Orele sunt orientative. Programarea se confirmă telefonic.</p>
-        {showSummary ? (
-          <div className="schedule__date" role="status">
-            {service} cu {barber.name} · {fullDate}, ora {time}. Rezervarea nu a fost trimisă.
+        <div className="schedule__calendar">
+          <div className="schedule__date" aria-live="polite">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M7 2v6m10-6v6M3 10h18" />
+            </svg>
+            {fullDate}
           </div>
-        ) : (
-          <button className="button button--booking" disabled={!time}
-            onClick={() => setShowSummary(true)}>Continuă</button>
-        )}
+          <div className="schedule__month">
+            <button aria-label="Luna precedentă" disabled={month <= today || firstAvailable(-1) >= month}
+              onClick={() => changeMonth(-1)}>‹</button>
+            <h2 aria-live="polite">{label(month, { month: "long", year: "numeric" })}</h2>
+            <button aria-label="Luna următoare" onClick={() => changeMonth(1)}>›</button>
+          </div>
+          <div className="schedule__days">
+            {weekdays.map(name => <span key={name}>{name}</span>)}
+            {Array.from({ length: count }, (_, i) => {
+              const day = new Date(year, index, i + 1);
+              return (
+                <button
+                  key={dateKey(day)}
+                  style={i === 0 ? { gridColumnStart: offset + 1 } : undefined}
+                  aria-label={label(day, { dateStyle: "full" })}
+                  aria-pressed={dateKey(day) === dateKey(date)}
+                  disabled={!available(day, hours.at(-1))}
+                  onClick={() => { setDate(day); setTime(null); setShowSummary(false); }}
+                >
+                  {i + 1}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        <div className="schedule__hours">
+          <h2>Ore disponibile</h2>
+          <div className="schedule__times">
+            {hours.map(hour => (
+              <button key={hour} disabled={!available(date, hour)}
+                aria-pressed={time === hour} onClick={() => { setTime(hour); setShowSummary(false); }}>
+                {hour}
+              </button>
+            ))}
+          </div>
+          <p>Orele sunt orientative. Programarea se confirmă telefonic.</p>
+          {showSummary ? (
+            <div className="schedule__date" role="status">
+              {service} cu {barber.name} · {fullDate}, ora {time}. Rezervarea nu a fost trimisă.
+            </div>
+          ) : (
+            <button className="button button--booking" disabled={!time}
+              onClick={() => setShowSummary(true)}>Continuă</button>
+          )}
+        </div>
       </div>
     </main>
   );

@@ -161,6 +161,49 @@
   width: 100%;
 }
 
+@media (min-width: 900px) {
+  .booking-page {
+    padding-block: 90px 24px;
+  }
+
+  .schedule {
+    max-width: 1120px;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 20px 36px;
+    align-items: start;
+  }
+
+  .schedule h1 {
+    grid-column: 1 / -1;
+  }
+
+  .schedule__calendar {
+    grid-column: 2;
+    grid-row: 2 / 4;
+  }
+
+  .schedule__options,
+  .schedule__hours {
+    grid-column: 1;
+  }
+
+  .schedule__service,
+  .schedule__calendar .schedule__date {
+    margin-top: 0;
+  }
+
+  .schedule__options > .schedule__choice,
+  .schedule__days {
+    margin-bottom: 0;
+  }
+
+  .schedule__days button {
+    width: min(100%, 56px);
+    height: 48px;
+  }
+}
+
 @media (max-width: 600px) {
   .booking-page {
     background: white;

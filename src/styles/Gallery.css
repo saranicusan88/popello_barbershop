@@ -140,7 +140,7 @@
 
 .color-picker > p {
   margin: 0 0 14px;
-  color: var(--cream);
+  color: #fff;
   font-family: Georgia, serif;
   font-size: 1.2rem;
 }
@@ -149,6 +149,13 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
+}
+
+.color-picker button,
+.color-picker button:hover {
+  color: #fff;
+  background: transparent;
+  border: 0;
 }
 
 .color-picker__option {
@@ -177,6 +184,7 @@
 }
 
 .color-picker__reset {
+  text-decoration: underline;
   margin-top: 14px;
   padding: 9px 12px;
   cursor: pointer;
@@ -333,8 +341,9 @@
 .look-card__details {
   margin-top: 14px;
   padding: 12px;
-  background: var(--brown);
-  color: var(--cream);
+  background: #fff;
+  color: var(--brown);
+  border: 1px solid var(--brown);
   font-size: 0.85rem;
   line-height: 1.45;
 }
