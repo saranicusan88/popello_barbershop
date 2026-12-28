@@ -12,9 +12,8 @@ import indraznet3 from "../assets/indraznet3.png";
 import indraznet4 from "../assets/indraznet4.png";
 import indraznet5 from "../assets/indraznet5.png";
 import indraznet6 from "../assets/indraznet6.png";
-import popelloImage from "../assets/popello.png";
 import popelloImage2 from "../assets/popello2.png";
-import popeloMobileImage from "../assets/popelo-mobile.png";
+import heroVideo from "../assets/video1.mp4";
 
 const galleryRows = [
   {
@@ -176,11 +175,16 @@ export default function Home({ onBookingClick }) {
       <section
         className="hero"
         id="home"
-        style={{
-          "--hero-image": `url(${popelloImage})`,
-          "--hero-mobile-image": `url(${popeloMobileImage})`,
-        }}
       >
+        <video
+          className="hero__video"
+          src={heroVideo}
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+        />
         <div className="hero__content">
           <p className="eyebrow">FRIZERIE • STYLING • CULOARE</p>
           <h1>Stil cu personalitate</h1>
@@ -195,7 +199,7 @@ export default function Home({ onBookingClick }) {
 
           <div className="hero__actions">
             <button
-              className="button button--coral"
+              className="button button--booking"
               type="button"
               onClick={onBookingClick}
             >
@@ -213,7 +217,7 @@ export default function Home({ onBookingClick }) {
 
       <section className="section gallery-preview" id="galerie-home">
         <p className="gallery-preview__intro">
-          La Popelo, începem cu o discuție despre stilul tău.
+          La CAPPELLO, începem cu o discuție despre stilul tău.
           <br />
           Alegem împreună o tunsoare ușor de aranjat acasă.
         </p>
@@ -251,7 +255,7 @@ export default function Home({ onBookingClick }) {
             key={row.title}
             title={row.title}
             images={row.images}
-            accent={index === 0 ? "green" : "coral"}
+            accent={index === 0 ? "sand" : "mocha"}
           />
         ))}
 
@@ -278,7 +282,7 @@ export default function Home({ onBookingClick }) {
         </div>
 
         <div className="services__actions">
-          <Link className="button button--coral" to="/preturi">
+          <Link className="button button--primary" to="/preturi">
             Vezi prețurile
           </Link>
           <Link
@@ -293,7 +297,7 @@ export default function Home({ onBookingClick }) {
       <section className="section about" id="despre">
         <div className="about__text">
           <p className="eyebrow">DESPRE NOI</p>
-          <h2>Popelo</h2>
+          <h2>CAPPELLO</h2>
           <p>
             Aici adăugăm o scurtă descriere despre Popelo, experiența lui și
             stilul pe care îl oferă clienților.

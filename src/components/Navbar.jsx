@@ -1,16 +1,35 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/Navbar.css";
 
 export default function Navbar({ onBookingClick }) {
-  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+  const toggleRef = useRef(null);
 
   useEffect(() => {
-    const updateNavbar = () => setScrolled(window.scrollY > 40);
+    if (!menuOpen) return;
+
+    const handleOutsidePress = (event) => {
+      if (menuRef.current?.contains(event.target) || toggleRef.current?.contains(event.target)) return;
+      setMenuOpen(false);
+    };
+
+    document.addEventListener("pointerdown", handleOutsidePress, true);
+    return () => document.removeEventListener("pointerdown", handleOutsidePress, true);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    let previousY = Math.max(0, window.scrollY);
+    const updateNavbar = () => {
+      const currentY = Math.max(0, window.scrollY);
+      if (currentY === previousY) return;
+      setHidden(currentY > previousY);
+      previousY = currentY;
+    };
 
     window.addEventListener("scroll", updateNavbar, { passive: true });
-    updateNavbar();
 
     return () => window.removeEventListener("scroll", updateNavbar);
   }, []);
@@ -18,12 +37,16 @@ export default function Navbar({ onBookingClick }) {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
+    <header
+      className={`navbar ${hidden && !menuOpen ? "navbar--hidden" : ""}`}
+      onFocus={() => setHidden(false)}
+    >
       <Link className="navbar__brand" to="/" onClick={closeMenu}>
-        POPELO
+        CAPPELLO
       </Link>
 
       <button
+        ref={toggleRef}
         className="navbar__toggle"
         type="button"
         aria-label={menuOpen ? "Închide meniul" : "Deschide meniul"}
@@ -36,6 +59,7 @@ export default function Navbar({ onBookingClick }) {
       </button>
 
       <nav
+        ref={menuRef}
         className={`navbar__links ${menuOpen ? "navbar__links--open" : ""}`}
         id="navbar-links"
       >
@@ -47,7 +71,7 @@ export default function Navbar({ onBookingClick }) {
       </nav>
 
       <button
-        className="navbar__booking"
+        className="navbar__booking button--booking"
         type="button"
         onClick={() => {
           closeMenu();

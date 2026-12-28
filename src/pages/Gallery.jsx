@@ -17,9 +17,6 @@ const categories = [
   {
     id: "vopsit",
     label: "VOPSIT",
-    x: "50%",
-    y: "13%",
-    color: "#f06455",
     looks: [
       {
         title: "Cupru vibrant",
@@ -55,9 +52,6 @@ const categories = [
   {
     id: "tuns",
     label: "TUNS",
-    x: "81%",
-    y: "34%",
-    color: "#d9924b",
     looks: [
       {
         title: "Tuns în straturi",
@@ -84,9 +78,6 @@ const categories = [
   {
     id: "barba",
     label: "BARBĂ",
-    x: "81%",
-    y: "68%",
-    color: "#a77c9d",
     looks: [
       {
         title: "Contur definit",
@@ -113,9 +104,6 @@ const categories = [
   {
     id: "linie",
     label: "LINIE ÎN PĂR",
-    x: "50%",
-    y: "87%",
-    color: "#f06455",
     looks: [
       {
         title: "Linie discretă",
@@ -142,9 +130,6 @@ const categories = [
   {
     id: "tratamente",
     label: "TRATAMENTE",
-    x: "19%",
-    y: "68%",
-    color: "#8fa18a",
     looks: [
       {
         title: "Hidratare",
@@ -171,9 +156,6 @@ const categories = [
   {
     id: "cret",
     label: "PĂR CREȚ",
-    x: "19%",
-    y: "34%",
-    color: "#a77c9d",
     looks: [
       {
         title: "Bucle naturale",
@@ -203,8 +185,13 @@ const colorOptions = [
   { id: "cupru", label: "Cupru", color: "#c75b32" },
   { id: "brunet", label: "Brunet", color: "#49332d" },
   { id: "violet", label: "Violet", color: "#792d70" },
-  { id: "blond", label: "Blond", color: "var(--gold)" },
+  { id: "blond", label: "Blond", color: "var(--cream)" },
 ];
+
+const allLooks = categories.flatMap(category => category.looks);
+const uniqueLooks = allLooks.filter(
+  (look, index) => allLooks.findIndex(item => item.image === look.image) === index
+);
 
 function LookCard({ look }) {
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -215,6 +202,7 @@ function LookCard({ look }) {
     >
       <div className="look-card__image">
         <img
+          loading="lazy"
           src={look.image}
           alt={look.title}
           onError={(event) => {
@@ -246,14 +234,14 @@ function LookCard({ look }) {
 }
 
 export default function Gallery() {
-  const [selectedCategoryId, setSelectedCategoryId] = useState("vopsit");
+  const [selectedCategoryId, setSelectedCategoryId] = useState(null);
   const [selectedTone, setSelectedTone] = useState(null);
 
   const selectedCategory = categories.find(
     (category) => category.id === selectedCategoryId
   );
 
-  const visibleLooks = selectedCategory.looks.filter(
+  const visibleLooks = (selectedCategory?.looks ?? uniqueLooks).filter(
     (look) => !selectedTone || look.tone === selectedTone
   );
 
@@ -264,38 +252,36 @@ export default function Gallery() {
 
   return (
     <main className="gallery-page">
-      <header className="gallery-intro">
-        <p className="eyebrow">INSPIRAȚIE · ALEGE · PROGRAMEAZĂ</p>
-        <h1>Ce look ai în minte?</h1>
-        <p>Răsfoiește ideile și alege ce vrei să discuți cu Popelo.</p>
-      </header>
+      <div className="inspiration-layout">
+        <header className="gallery-intro">
+          <p className="eyebrow">INSPIRAȚIE · ALEGE · PROGRAMEAZĂ</p>
+          <h1>Ce look ai în minte?</h1>
+          <p>Răsfoiește ideile și alege ce vrei să discuți cu Popelo.</p>
+        </header>
 
-      <section className="inspiration-layout">
         <div className="selector-column">
           <div className="service-wheel" aria-label="Alege un serviciu">
-            {categories.map((category) => (
+            {categories.map((category, index) => (
               <button
                 key={category.id}
                 type="button"
-                className={`service-wheel__item ${
-                  selectedCategoryId === category.id
-                    ? "service-wheel__item--active"
-                    : ""
-                }`}
-                style={{
-                  "--x": category.x,
-                  "--y": category.y,
-                  "--accent": category.color,
-                }}
+                className="service-wheel__item"
+                style={{ "--angle": index * 60 + "deg" }}
+                aria-pressed={selectedCategoryId === category.id}
                 onClick={() => chooseCategory(category.id)}
               >
-                {category.label}
+                <span>{category.label}</span>
               </button>
             ))}
 
-            <div className="service-wheel__center">
-              <span>POPELO</span>
-            </div>
+            <button
+              type="button"
+              className="service-wheel__center"
+              aria-pressed={!selectedCategoryId}
+              onClick={() => chooseCategory(null)}
+            >
+              Toate
+            </button>
           </div>
 
           {selectedCategoryId === "vopsit" && (
@@ -340,22 +326,22 @@ export default function Gallery() {
             </div>
           )}
         </div>
+      </div>
 
-        <section className="looks-section" aria-live="polite">
-          <div className="looks-section__heading">
-            <p className="eyebrow">IDEI DE LOOK</p>
-            <h2>{selectedCategory.label}</h2>
-          </div>
+      <section className="looks-section" aria-live="polite">
+        <div className="looks-section__heading">
+          <p className="eyebrow">IDEI DE LOOK</p>
+          <h2>{selectedCategory?.label ?? "Toate fotografiile"}</h2>
+        </div>
 
-          <div className="looks-grid">
-            {visibleLooks.map((look) => (
-              <LookCard
-                key={look.title}
-                look={look}
-              />
-            ))}
-          </div>
-        </section>
+        <div className="looks-grid">
+          {visibleLooks.map((look) => (
+            <LookCard
+              key={look.title}
+              look={look}
+            />
+          ))}
+        </div>
       </section>
     </main>
   );

@@ -1,13 +1,14 @@
-import { useLayoutEffect, useState } from "react";
+import { useLayoutEffect } from "react";
 import {
   BrowserRouter,
   Link,
   Route,
   Routes,
   useLocation,
+  useNavigate,
 } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
-import BookingDialog from "./components/BookingDialog.jsx";
+import Booking from "./pages/Booking.jsx";
 import Home from "./pages/Home.jsx";
 import Gallery from "./pages/Gallery.jsx";
 import Prices from "./pages/Prices.jsx";
@@ -17,7 +18,7 @@ function Footer() {
   return (
     <footer className="footer" id="contact">
       <Link className="footer__brand" to="/">
-        POPELO
+        CAPPELLO
       </Link>
 
       <p>Frizerie, styling și culoare pentru doamne și domni.</p>
@@ -45,7 +46,8 @@ export default function App() {
 
 function AppContent() {
   const location = useLocation();
-  const [bookingOpen, setBookingOpen] = useState(false);
+  const navigate = useNavigate();
+  const openBooking = () => navigate("/programare");
 
   useLayoutEffect(() => {
     if (location.hash) {
@@ -61,23 +63,21 @@ function AppContent() {
 
   return (
     <>
-      <Navbar onBookingClick={() => setBookingOpen(true)} />
+      <Navbar onBookingClick={openBooking} />
 
       <div className="page-transition" key={location.pathname}>
         <Routes>
           <Route
             path="/"
-            element={<Home onBookingClick={() => setBookingOpen(true)} />}
+            element={<Home onBookingClick={openBooking} />}
           />
+          <Route path="/programare" element={<Booking />} />
           <Route path="/galerie" element={<Gallery />} />
           <Route path="/preturi" element={<Prices />} />
         </Routes>
       </div>
 
       <Footer />
-      {bookingOpen && (
-        <BookingDialog onClose={() => setBookingOpen(false)} />
-      )}
     </>
   );
 }

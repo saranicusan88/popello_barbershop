@@ -1,10 +1,7 @@
 .navbar {
   position: fixed;
   z-index: 1000;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(1200px, calc(100% - 40px));
+  inset: 0 0 auto;
   min-height: 66px;
   padding: 10px 24px;
 
@@ -13,25 +10,22 @@
   justify-content: space-between;
   gap: 24px;
 
-  color: var(--gold);
-  background: rgba(48, 49, 51, 0.94);
-  border: 1px solid rgba(176, 141, 75, 0.25);
-  border-radius: 999px;
+  color: var(--brown);
+  background: #fff;
+  border-bottom: 1px solid rgba(104, 68, 49, 0.25);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(14px);
-  transition: background 250ms ease, border-color 250ms ease;
+  transition: transform 220ms ease, box-shadow 220ms ease;
 }
 
-.navbar--scrolled {
-  background: rgba(35, 36, 38, 0.28);
-  border-color: rgba(176, 141, 75, 0.12);
-  backdrop-filter: blur(5px);
+.navbar--hidden {
+  transform: translateY(-100%);
+  box-shadow: none;
 }
 
 .navbar__brand,
 .navbar__links a,
 .navbar__booking {
-  color: var(--gold);
+  color: var(--brown);
   text-decoration: none;
 }
 
@@ -47,30 +41,22 @@
 
 .navbar__links a:hover,
 .navbar__links a:focus-visible {
-  color: #fff8e9;
+  color: var(--black);
 }
 
 .navbar__booking {
   padding: 11px 18px;
-  border: 1px solid var(--gold);
-  border-radius: 999px;
-  background: transparent;
+  border: 1px solid var(--brown);
   font: inherit;
   cursor: pointer;
   transition: background 180ms ease, color 180ms ease;
 }
 
-.navbar__booking:hover {
-  color: #171717;
-  background: var(--gold);
-}
-
 .navbar__toggle {
   display: none;
   padding: 8px;
-  background: transparent;
   border: 0;
-  color: var(--gold);
+  color: var(--brown);
 }
 
 .navbar__toggle span {
@@ -83,8 +69,6 @@
 
 @media (max-width: 760px) {
   .navbar {
-    top: 12px;
-    width: calc(100% - 24px);
     padding: 10px 14px;
     gap: 10px;
   }
@@ -96,15 +80,14 @@
 
   .navbar__links {
     position: absolute;
-    top: calc(100% + 10px);
+    top: 100%;
     left: 0;
     right: 0;
     display: none;
     flex-direction: column;
     padding: 22px;
-    background: #292a2c;
-    border: 1px solid rgba(176, 141, 75, 0.25);
-    border-radius: 20px;
+    background: #fff;
+    border-bottom: 1px solid rgba(104, 68, 49, 0.25);
   }
 
   .navbar__links--open {
