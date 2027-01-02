@@ -425,3 +425,41 @@
     animation: none;
   }
 }
+
+.service-wheel__item:focus-visible span {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 35rem), (forced-colors: active) {
+  .service-wheel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    aspect-ratio: auto;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+    background: none;
+  }
+
+  .service-wheel button, .service-wheel__item span {
+    position: static;
+    transform: none;
+    clip-path: none;
+    width: auto;
+    height: auto;
+    white-space: normal;
+    font-size: .9rem;
+  }
+
+  .service-wheel button {
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    padding: 12px 4px;
+    min-height: 44px;
+    aspect-ratio: auto;
+  }
+
+  .service-wheel__center { grid-column: 1 / -1; }
+}

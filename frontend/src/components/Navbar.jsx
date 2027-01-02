@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/Navbar.css";
 
-export default function Navbar({ onBookingClick }) {
+export default function Navbar({ onBookingClick, user }) {
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
@@ -39,6 +39,15 @@ export default function Navbar({ onBookingClick }) {
   return (
     <header
       className={`navbar ${hidden && !menuOpen ? "navbar--hidden" : ""}`}
+      onKeyDown={(event) => {
+        if (menuOpen && event.key === "Escape") {
+          closeMenu();
+          toggleRef.current.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
+      }}
       onFocus={() => setHidden(false)}
     >
       <Link className="navbar__brand" to="/" onClick={closeMenu}>
@@ -59,6 +68,7 @@ export default function Navbar({ onBookingClick }) {
       </button>
 
       <nav
+        aria-label="Navigare principală"
         ref={menuRef}
         className={`navbar__links ${menuOpen ? "navbar__links--open" : ""}`}
         id="navbar-links"
@@ -70,6 +80,10 @@ export default function Navbar({ onBookingClick }) {
         <Link to="/#despre" onClick={closeMenu}>Contact</Link>
       </nav>
 
+      <div className="navbar__actions">
+        <Link className="navbar__login" to="/cont" onClick={closeMenu}>
+          {user ? "Contul meu" : "Intră în cont"}
+        </Link>
       <button
         className="navbar__booking button--booking"
         type="button"
@@ -80,6 +94,7 @@ export default function Navbar({ onBookingClick }) {
       >
         Programează-te
       </button>
+      </div>
     </header>
   );
 }

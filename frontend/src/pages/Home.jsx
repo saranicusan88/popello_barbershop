@@ -16,27 +16,29 @@ import indraznet6 from "../assets/indraznet6.png";
 import popelloImage2 from "../assets/popello2.png";
 import heroVideo from "../assets/video1.mp4";
 
+import { photoDescriptions } from "../photoDescriptions";
+
 const galleryRows = [
   {
     title: "Natural",
     images: [
-      { src: natural1, alt: "" },
-      { src: natural2, alt: "" },
-      { src: natural3, alt: "" },
-      { src: natural4, alt: "" },
-      { src: natural5, alt: "" },
-      { src: natural6, alt: "" },
+      { src: natural1, alt: photoDescriptions[natural1] },
+      { src: natural2, alt: photoDescriptions[natural2] },
+      { src: natural3, alt: photoDescriptions[natural3] },
+      { src: natural4, alt: photoDescriptions[natural4] },
+      { src: natural5, alt: photoDescriptions[natural5] },
+      { src: natural6, alt: photoDescriptions[natural6] },
     ],
   },
   {
     title: "Îndrăzneț",
     images: [
-      { src: indraznet1, alt: "" },
-      { src: indraznet2, alt: "" },
-      { src: indraznet3, alt: "" },
-      { src: indraznet4, alt: "" },
-      { src: indraznet5, alt: "" },
-      { src: indraznet6, alt: "" },
+      { src: indraznet1, alt: photoDescriptions[indraznet1] },
+      { src: indraznet2, alt: photoDescriptions[indraznet2] },
+      { src: indraznet3, alt: photoDescriptions[indraznet3] },
+      { src: indraznet4, alt: photoDescriptions[indraznet4] },
+      { src: indraznet5, alt: photoDescriptions[indraznet5] },
+      { src: indraznet6, alt: photoDescriptions[indraznet6] },
     ],
   },
 ];
@@ -69,8 +71,8 @@ function WorkCarousel({ title, images, accent }) {
     if (!trackRef.current) return;
 
     trackRef.current.scrollBy({
-      left: direction * 276,
-      behavior: "smooth",
+      left: direction * (trackRef.current.children[1].offsetLeft - trackRef.current.children[0].offsetLeft),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
   }
 
@@ -81,14 +83,15 @@ function WorkCarousel({ title, images, accent }) {
       const firstSetStart = track?.children[0];
       const secondSetStart = track?.children[images.length];
 
-      if (!track || !firstSetStart || !secondSetStart) return;
+      if (!track || track.scrollWidth <= track.clientWidth || !firstSetStart || !secondSetStart) return;
 
       const setWidth = secondSetStart.offsetLeft - firstSetStart.offsetLeft;
 
-      while (track.scrollLeft < setWidth) {
+      if (!setWidth || track.clientWidth > setWidth) return;
+      if (track.scrollLeft < setWidth) {
         track.scrollLeft += setWidth;
       }
-      while (track.scrollLeft >= setWidth * 2) {
+      if (track.scrollLeft >= setWidth * 2) {
         track.scrollLeft -= setWidth;
       }
     }, 100);
@@ -142,6 +145,7 @@ function WorkCarousel({ title, images, accent }) {
           {Array.from({ length: 3 }, (_, copyIndex) =>
             images.map((image) => (
               <article
+                aria-hidden={copyIndex !== 1}
                 className="work-card"
                 key={`${copyIndex}-${image.src}`}
               >
@@ -152,7 +156,7 @@ function WorkCarousel({ title, images, accent }) {
                     event.currentTarget.style.display = "none";
                   }}
                 />
-                <span>{image.alt}</span>
+
               </article>
             )),
           )}
@@ -171,8 +175,26 @@ function WorkCarousel({ title, images, accent }) {
 }
 
 export default function Home() {
+  const video = useRef(null);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) return;
+
+    const clip = video.current;
+    const pause = () => clip.pause();
+    clip.play().catch(() => {});
+    const timer = window.setTimeout(pause, 5000);
+    motion.addEventListener("change", pause);
+    return () => {
+      window.clearTimeout(timer);
+      motion.removeEventListener("change", pause);
+      pause();
+    };
+  }, []);
+
   return (
-    <main>
+    <main id="continut" tabIndex={-1}>
       <section
         className="hero"
         id="home"
@@ -180,15 +202,14 @@ export default function Home() {
         <video
           className="hero__video"
           src={heroVideo}
-          autoPlay
+          ref={video}
           muted
-          loop
           playsInline
           aria-hidden="true"
         />
         <div className="hero__content">
           <p className="eyebrow">FRIZERIE • STYLING • CULOARE</p>
-          <h1>Stil cu personalitate</h1>
+          <h1 tabIndex={-1}>Stil cu personalitate</h1>
           <p className="hero__description">
             Tunsori și styling create pentru stilul tău.
           </p>
@@ -273,9 +294,9 @@ export default function Home() {
 
           <div className="about__contact">
             <h3>Contact</h3>
-            <p>Telefon: completează numărul</p>
-            <p>Adresă: completează adresa salonului</p>
-            <p>Program: completează programul</p>
+            <p>Telefon: <a href="tel:0720566337">0720566337</a></p>
+            <p>Adresă: Strada București 5, Teiuș, Alba</p>
+            <p>Program: luni–sâmbătă, 8:00–19:00</p>
           </div>
         </div>
 
@@ -303,7 +324,7 @@ export default function Home() {
             target="_blank"
             rel="noreferrer"
           >
-          
+            Strada București 5, Teiuș – deschide în Google Maps (filă nouă)
           </a>
         </p>
         <iframe

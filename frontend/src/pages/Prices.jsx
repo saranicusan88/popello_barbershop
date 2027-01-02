@@ -2,10 +2,10 @@ import { priceGroups } from "../priceGroups.js";
 
 export default function Prices() {
   return (
-    <main className="inner-page prices-page">
+    <main id="continut" tabIndex={-1} className="inner-page prices-page">
       <header className="inner-page__heading">
         <p className="eyebrow">SERVICII ȘI TARIFE</p>
-        <h1>Prețuri</h1>
+        <h1 tabIndex={-1}>Prețuri</h1>
         <p>Prețurile le completăm după ce le confirmăm cu salonul.</p>
       </header>
 

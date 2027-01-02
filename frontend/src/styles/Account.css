@@ -1,0 +1,100 @@
+.navbar__actions, .account-header, .calendar-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.navbar__login {
+  color: var(--brown);
+  border: 1px solid;
+  text-decoration: none;
+  padding: 11px 16px;
+  white-space: nowrap;
+}
+.navbar__login:hover { background: var(--cream); }
+
+.account-panel {
+  margin: auto;
+  max-width: 1080px;
+  padding: clamp(18px, 4vw, 48px);
+  background: white;
+  box-shadow: 0 12px 40px #38221912;
+}
+.account-panel.login { max-width: 460px; }
+.account h1, .account h2 {
+  margin: 0;
+  color: var(--brown);
+  font: normal clamp(2rem,4vw,2.7rem)/1.15 Georgia,serif;
+}
+.account h2 { font-size: 1.4rem; }
+.account p { line-height: 1.55; color: #564036; }
+.account-header, .calendar-tools { flex-wrap: wrap; }
+.account-header { justify-content: space-between; }
+.account-header p { margin: 0 0 6px; }
+.demo-roles { display: grid; gap: 14px; margin-top: 24px; }
+.account button, .account summary { cursor: pointer; min-height: 44px; padding: 10px 14px; }
+.account .text-button { padding-inline: 0; border: 0; text-decoration: underline; }
+.booking-page [role="alert"]:not(:empty) { color: #942311; margin: 12px 0; }
+.account [role="status"]:not(:empty) {
+  background: #e6f4e5;
+  color: #254324;
+  margin-top: 20px;
+  padding: 14px;
+}
+.calendar-tools { margin: 26px 0 12px; }
+.calendar-tools .button { font-size: .85rem; padding: 12px; }
+.account-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px; }
+.account-grid > * { min-width: 0; }
+.account .schedule__month button { padding: 0; }
+.account .schedule__days { row-gap: 6px; }
+.account .schedule__days button {
+  position: relative;
+  padding: 0;
+  width: min(100%, 46px);
+  height: 46px;
+  border-radius: 50%;
+  text-decoration: none;
+}
+.account .schedule__days button[aria-pressed="true"] { font-weight: bold; }
+.account .schedule__days .has-bookings::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.schedule__days [aria-current="date"] { border: 1px solid var(--brown); }
+.account button[aria-pressed="true"] { background: var(--brown); color: white; }
+.agenda { background: #faf6ef; padding: 22px; align-self: start; }
+.agenda article { padding: 16px 0; border-top: 1px solid #cfbca9; margin-top: 16px; }
+.agenda article p { margin: 8px 0; }
+.account details { margin-top: 24px; }
+.account summary { color: var(--brown); font-weight: bold; }
+.account details button { display: block; width: 100%; text-align: left; margin-bottom: 6px; }
+@media (max-width: 960px) {
+  .navbar__login { padding: 9px 10px; font-size: .8rem; }
+  .account-grid { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (max-width: 600px) {
+  .account-panel { padding: 0; box-shadow: none; }
+  .account .calendar-tools { gap: 6px; }
+  .calendar-tools button { padding-inline: 9px; }
+  .agenda { padding: 16px; }
+}
+@media (max-width: 490px) {
+  .navbar { flex-wrap: wrap; gap: 4px; padding: 5px 12px 8px; }
+  .navbar__actions { width: 100%; }
+  .navbar__actions > * {
+    max-width: none;
+    flex: 1;
+    text-align: center;
+    font-size: .875rem;
+    line-height: 1.25;
+    padding: 10px 2px;
+  }
+  .booking-page, .gallery-page, .inner-page { padding-top: 120px; }
+  html { scroll-padding-top: 114px; }
+}

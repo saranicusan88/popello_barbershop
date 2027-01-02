@@ -98,6 +98,7 @@
   cursor: pointer;
 }
 
+.schedule button[aria-disabled="true"],
 .schedule button:disabled {
   cursor: not-allowed;
   opacity: 0.36;

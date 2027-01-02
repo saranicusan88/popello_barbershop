@@ -1,3 +1,4 @@
+import { photoDescriptions } from "../photoDescriptions";
 import { useState } from "react";
 import "../styles/Gallery.css";
 import natural1 from "../assets/natural1.png";
@@ -204,7 +205,7 @@ function LookCard({ look }) {
         <img
           loading="lazy"
           src={look.image}
-          alt={look.title}
+          alt={photoDescriptions[look.image]}
           onError={(event) => {
             event.currentTarget.style.display = "none";
           }}
@@ -217,6 +218,7 @@ function LookCard({ look }) {
 
         <button
           type="button"
+          aria-label={`Detalii despre ${look.title}`}
           aria-expanded={detailsOpen}
           onClick={() => setDetailsOpen(!detailsOpen)}
         >
@@ -251,16 +253,16 @@ export default function Gallery() {
   }
 
   return (
-    <main className="gallery-page">
+    <main id="continut" tabIndex={-1} className="gallery-page">
       <div className="inspiration-layout">
         <header className="gallery-intro">
           <p className="eyebrow">INSPIRAȚIE · ALEGE · PROGRAMEAZĂ</p>
-          <h1>Ce look ai în minte?</h1>
+          <h1 tabIndex={-1}>Ce look ai în minte?</h1>
           <p>Răsfoiește ideile și alege ce vrei să discuți cu Popelo.</p>
         </header>
 
         <div className="selector-column">
-          <div className="service-wheel" aria-label="Alege un serviciu">
+          <div className="service-wheel" role="group" aria-label="Alege un serviciu">
             {categories.map((category, index) => (
               <button
                 key={category.id}
@@ -314,21 +316,21 @@ export default function Gallery() {
                 ))}
               </div>
 
-              {selectedTone && (
-                <button
+              <button
                   className="color-picker__reset"
+                  aria-pressed={!selectedTone}
                   type="button"
                   onClick={() => setSelectedTone(null)}
                 >
                   Arată toate nuanțele
-                </button>
-              )}
+              </button>
             </div>
           )}
         </div>
       </div>
 
-      <section className="looks-section" aria-live="polite">
+      <section className="looks-section">
+        <p role="status">Fotografii afișate: {visibleLooks.length}</p>
         <div className="looks-section__heading">
           <p className="eyebrow">IDEI DE LOOK</p>
           <h2>{selectedCategory?.label ?? "Toate fotografiile"}</h2>
